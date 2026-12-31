@@ -60,3 +60,27 @@ void encode_differential_bits() {
     int result = ones;
     (void)result;
 }
+
+void add_saturated_bytes() {
+    unsigned int samples_a[5] = {200u, 10u, 255u, 128u, 0u};
+    unsigned int samples_b[5] = {100u, 20u, 1u, 127u, 0u};
+    unsigned int total = 0u;
+    for (int i = 0; i < 5; ++i) {
+        unsigned int sum = samples_a[i] + samples_b[i];
+        total += sum > 255u ? 255u : sum;
+    }
+    unsigned int result = total;
+    (void)result;
+}
+
+void fibonacci_sum() {
+    int f0 = 0, f1 = 1;
+    int acc = 0;
+    for (int i = 0; i < 10; ++i) {
+        acc += f0;
+        int next = f0 + f1;
+        f0 = f1;
+        f1 = next;
+    }
+    (void)acc;
+}

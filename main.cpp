@@ -9,6 +9,8 @@ static void run_ops() {
     relative_order_sort();
     generate_thue_morse_sequence();
     encode_differential_bits();
+    add_saturated_bytes();
+    fibonacci_sum();
 }
 
 int main() {
