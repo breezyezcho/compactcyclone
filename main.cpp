@@ -11,6 +11,8 @@ static void run_ops() {
     encode_differential_bits();
     add_saturated_bytes();
     fibonacci_sum();
+    decode_vlq_sequence();
+    find_maximal_square_area();
 }
 
 int main() {

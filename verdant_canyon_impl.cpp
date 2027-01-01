@@ -84,3 +84,37 @@ void fibonacci_sum() {
     }
     (void)acc;
 }
+
+void decode_vlq_sequence() {
+    std::vector<unsigned int> stream = {0x00u, 0x7Fu, 0x81u, 0x00u, 0xBFu, 0xFFu, 0x7Fu};
+    std::vector<unsigned int> values;
+    unsigned int current = 0u;
+    for (unsigned int byte : stream) {
+        current = (current << 7) | (byte & 0x7Fu);
+        if ((byte & 0x80u) == 0u) {
+            values.push_back(current);
+            current = 0u;
+        }
+    }
+    unsigned int total = 0u;
+    for (unsigned int v : values) total += v;
+    unsigned int result = total + static_cast<unsigned int>(values.size());
+    (void)result;
+}
+
+void find_maximal_square_area() {
+    std::vector<std::string> matrix = {"10100", "10111", "11111", "10010"};
+    int rows = 4, cols = 5;
+    std::vector<std::vector<int>> side(rows + 1, std::vector<int>(cols + 1, 0));
+    int largest_side = 0;
+    for (int r = 1; r <= rows; ++r)
+        for (int c = 1; c <= cols; ++c) {
+            if (matrix[r - 1][c - 1] != '1') continue;
+            int m = side[r - 1][c] < side[r][c - 1] ? side[r - 1][c] : side[r][c - 1];
+            m = m < side[r - 1][c - 1] ? m : side[r - 1][c - 1];
+            side[r][c] = m + 1;
+            if (side[r][c] > largest_side) largest_side = side[r][c];
+        }
+    int result = largest_side * largest_side;
+    (void)result;
+}

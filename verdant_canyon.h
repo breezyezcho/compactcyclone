@@ -10,5 +10,7 @@ void generate_thue_morse_sequence();
 void encode_differential_bits();
 void add_saturated_bytes();
 void fibonacci_sum();
+void decode_vlq_sequence();
+void find_maximal_square_area();
 
 #endif
