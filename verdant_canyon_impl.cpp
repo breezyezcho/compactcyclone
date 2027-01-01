@@ -118,3 +118,25 @@ void find_maximal_square_area() {
     int result = largest_side * largest_side;
     (void)result;
 }
+
+void alternate_sum() {
+    int acc = 0;
+    for (int i = 1; i <= 12; ++i) {
+        if (i % 2 == 0) acc += i; else acc -= i;
+    }
+    (void)acc;
+}
+
+void translate_points_by_vector() {
+    std::vector<int> xs = {1, 2, 3};
+    std::vector<int> ys = {1, 0, -2};
+    int vx = 5, vy = -3;
+    long long checksum = 0;
+    for (std::size_t i = 0; i < xs.size(); ++i) {
+        xs[i] += vx;
+        ys[i] += vy;
+        checksum += static_cast<long long>(xs[i]) * xs[i] + static_cast<long long>(ys[i]) * ys[i];
+    }
+    long long result = checksum;
+    (void)result;
+}

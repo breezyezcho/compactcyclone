@@ -13,6 +13,8 @@ static void run_ops() {
     fibonacci_sum();
     decode_vlq_sequence();
     find_maximal_square_area();
+    alternate_sum();
+    translate_points_by_vector();
 }
 
 int main() {
