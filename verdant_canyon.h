@@ -13,6 +13,5 @@ void fibonacci_sum();
 void decode_vlq_sequence();
 void find_maximal_square_area();
 void alternate_sum();
-void translate_points_by_vector();
 
 #endif
